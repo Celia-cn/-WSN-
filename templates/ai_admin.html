@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}AI管理 · 西小风{% endblock %}
+{% block body %}
+      <main class="main main-wide">
+        <div class="welcome">
+          <div>
+            <h1>AI管理</h1>
+          </div>
+          <div class="welcome-meta"><span id="clock"></span></div>
+        </div>
+        <section class="card panel admin-panel">
+          <div class="admin-tabs">
+            <button type="button" class="admin-tab active" data-tab="words">屏蔽词库</button>
+            <button type="button" class="admin-tab" data-tab="rag">RAG 库</button>
+          </div>
+
+          <div class="admin-pane" id="pane-words">
+            <form id="blocked-form" class="admin-row">
+              <input id="blocked-word" maxlength="32" placeholder="输入要屏蔽的词语" required />
+              <button class="primary-btn" type="submit">添加</button>
+            </form>
+            <div class="admin-row admin-filter-row">
+              <input id="blocked-filter" type="search" placeholder="筛选屏蔽词" />
+              <span id="blocked-count" class="admin-count"></span>
+            </div>
+            <p id="blocked-msg" class="form-error"></p>
+            <div id="blocked-list" class="admin-list">正在载入屏蔽词…</div>
+          </div>
+
+          <div class="admin-pane hidden" id="pane-rag">
+            <form id="rag-form" class="admin-rag-form">
+              <input type="hidden" id="rag-id" />
+              <label>标题
+                <input id="rag-title" maxlength="80" placeholder="知识条目标题" required />
+              </label>
+              <label>内容
+                <textarea id="rag-content" rows="5" placeholder="写入给智慧管家检索的知识" required></textarea>
+              </label>
+              <div class="admin-row">
+                <button class="primary-btn" type="submit">保存知识</button>
+                <button class="ghost-btn" id="rag-reset" type="button">清空表单</button>
+              </div>
+            </form>
+            <p id="rag-msg" class="form-error"></p>
+            <div class="admin-row admin-filter-row">
+              <input id="rag-filter" type="search" placeholder="按标题或内容筛选" />
+              <span id="rag-count" class="admin-count"></span>
+            </div>
+            <div id="rag-list" class="admin-list">正在载入知识库…</div>
+          </div>
+        </section>
+      </main>
+{% endblock %}

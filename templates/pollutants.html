@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}污染指数 · 西小风{% endblock %}
+{% block body %}
+      <main class="main main-wide">
+        <div class="welcome">
+          <div>
+            <h1>污染指数</h1>
+          </div>
+          <div class="welcome-meta"><span id="clock"></span></div>
+        </div>
+        <section class="env-board">
+          <article class="circle-btn" data-metric="PM2.5" title="双击仅查看 PM2.5"><div class="circle-icon tone-peach">PM2.5</div><p>细颗粒物<strong id="p-pm25">--</strong></p></article>
+          <article class="circle-btn" data-metric="PM10" title="双击仅查看 PM10"><div class="circle-icon tone-mint">PM10</div><p>可吸入颗粒<strong id="p-pm10">--</strong></p></article>
+          <article class="circle-btn" data-metric="SO2" title="双击仅查看 SO2"><div class="circle-icon tone-pink">SO2</div><p>二氧化硫<strong id="p-so2">--</strong></p></article>
+          <article class="circle-btn" data-metric="NO2" title="双击仅查看 NO2"><div class="circle-icon tone-lilac">NO2</div><p>二氧化氮<strong id="p-no2">--</strong></p></article>
+          <article class="circle-btn" data-metric="CO" title="双击仅查看 CO"><div class="circle-icon tone-blue">CO</div><p>一氧化碳<strong id="p-co">--</strong></p></article>
+          <article class="circle-btn" data-metric="O3" title="双击仅查看 O3"><div class="circle-icon tone-teal">O3</div><p>臭氧<strong id="p-o3">--</strong></p></article>
+          <article class="env-ai">
+            <div class="env-ai-head"><span class="env-ai-badge">AI</span><span>防护建议</span></div>
+            <p id="pollutant-advice">六项浓度总体尚可，日常出行无妨。室内可短时开窗，儿童老人避免剧烈运动，路边不宜久留。</p>
+          </article>
+        </section>
+        <section class="card hero">
+          <div class="hero-kicker" style="padding: 4px 4px 0">六项污染物 15 日变化</div>
+          <div id="pollutant-chart" class="chart-tall"></div>
+        </section>
+      </main>
+{% endblock %}

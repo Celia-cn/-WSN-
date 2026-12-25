@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智慧管家 · 西小风</title>
+    <link rel="stylesheet" href="/static/style.css?v=76" />
+  </head>
+  <body data-page="butler">
+    <div class="butler-shell">
+      <aside class="card butler-rail">
+        <a class="butler-side-btn" href="/">返回</a>
+        <button class="butler-side-btn butler-new" id="chat-new" type="button">开启新对话</button>
+        <p class="butler-rail-label">对话记录</p>
+        <div class="butler-chat-list" id="chat-list"></div>
+      </aside>
+      <section class="card butler-main">
+        <header class="butler-head">
+          <h1>智慧管家</h1>
+        </header>
+        <div class="butler-thread" id="chat-thread"></div>
+        <form class="butler-composer" id="chat-form">
+          <textarea id="chat-input" rows="1" placeholder="输入问题，Enter 发送，Shift+Enter 换行" required></textarea>
+          <button class="primary-btn" type="submit" id="chat-send">发送</button>
+        </form>
+      </section>
+    </div>
+    <script src="/static/butler.js?v=7"></script>
+  </body>
+</html>

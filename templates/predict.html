@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}预测分析 · 西小风{% endblock %}
+{% block body %}
+      <main class="main main-wide">
+        <div class="welcome">
+          <div>
+            <h1>预测分析</h1>
+          </div>
+          <div class="welcome-meta"><span id="clock"></span></div>
+        </div>
+        <section class="card hero">
+          <div class="hero-meta">
+            <div>
+              <div class="hero-kicker">预测分析</div>
+              <div id="chart-title">LSTM 逐步预测下一小时（反归一化）</div>
+              <div class="hero-metrics">
+                <span>RMSE <b id="chart-rmse">--</b></span>
+                <span>MAE <b id="chart-mae">--</b></span>
+                <span>峰值 <b id="forecast-peak">--</b></span>
+              </div>
+            </div>
+            <div class="chart-controls">
+              <label>数据类型
+                <select id="chart-metric">
+                  <option value="PM2.5" selected>PM2.5</option>
+                  <option value="PM10">PM10</option>
+                  <option value="SO2">SO2</option>
+                  <option value="NO2">NO2</option>
+                  <option value="CO">CO</option>
+                  <option value="O3">O3</option>
+                  <option value="TEMP">气温</option>
+                  <option value="WSPM">风速</option>
+                </select>
+              </label>
+              <label>显示时长
+                <select id="chart-hist">
+                  <option value="7">近 7 日</option>
+                  <option value="15" selected>近 15 日</option>
+                  <option value="30">近 30 日</option>
+                </select>
+              </label>
+              <label>预测时长
+                <select id="chart-forecast">
+                  <option value="1" selected>未来 1 天</option>
+                  <option value="3">未来 3 天</option>
+                  <option value="5">未来 5 天</option>
+                  <option value="7">未来 1 周</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="chart-stage">
+            <div id="chart-loading" class="chart-loading">正在绘制 LSTM 逐步预测曲线…</div>
+            <div id="main-chart" class="chart-tall"></div>
+          </div>
+        </section>
+        <section class="card panel forecast-panel">
+          <div class="forecast-head">
+            <h3>未来 LSTM 日均预测</h3>
+            <div class="forecast-filters">
+              <select id="forecast-year" aria-label="年"></select>
+              <select id="forecast-month" aria-label="月"></select>
+            </div>
+          </div>
+          <div id="forecast-table" class="empty-hint">正在载入 LSTM 日均预测…</div>
+        </section>
+      </main>
+{% endblock %}

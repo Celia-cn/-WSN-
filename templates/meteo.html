@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}环境气象 · 西小风{% endblock %}
+{% block body %}
+      <main class="main main-wide">
+        <div class="welcome">
+          <div>
+            <h1>环境气象</h1>
+          </div>
+          <div class="welcome-meta"><span id="clock"></span></div>
+        </div>
+        <section class="env-board">
+          <article class="circle-btn"><div class="circle-icon tone-peach">TEMP</div><p>气温<strong id="e-temp">--</strong></p></article>
+          <article class="circle-btn"><div class="circle-icon tone-mint">PRES</div><p>气压<strong id="e-pres">--</strong></p></article>
+          <article class="circle-btn"><div class="circle-icon tone-pink">DEWP</div><p>露点<strong id="e-dewp">--</strong></p></article>
+          <article class="circle-btn"><div class="circle-icon tone-lilac">AQI</div><p>空气质量<strong id="e-aqi">--</strong></p></article>
+          <article class="circle-btn"><div class="circle-icon tone-blue">WSPM</div><p>风速<strong id="e-wspm">--</strong></p></article>
+          <article class="circle-btn"><div class="circle-icon tone-teal">WD</div><p>风向<strong id="e-wd">--</strong></p></article>
+          <article class="env-ai">
+            <div class="env-ai-head"><span class="env-ai-badge">AI</span><span>出行防护建议</span></div>
+            <p id="meteo-advice">气象条件总体平稳，适合短时开窗与日常出行。按体感增减衣物，空气较好时可适度户外活动。通勤注意防风，室内保持常规补水即可。</p>
+          </article>
+        </section>
+        <section class="card hero">
+          <div class="hero-kicker" style="padding: 4px 4px 0">气温 / 气压 / 风速 15 日变化</div>
+          <div id="meteo-chart" class="chart-tall"></div>
+        </section>
+      </main>
+{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}数据总览 · 西小风{% endblock %}
+{% block body %}
+      <main class="main">
+        <div class="welcome">
+          <h1 id="welcome-title">你好</h1>
+        </div>
+
+        <section class="card hero">
+          <div class="hero-meta">
+            <div>
+              <div class="loc-filters">
+                <label>城市
+                  <div class="search-select" data-field="city">
+                    <input id="loc-city" type="search" autocomplete="off" placeholder="搜索城市" />
+                    <ul class="search-select-list" hidden></ul>
+                  </div>
+                </label>
+                <label>观测站
+                  <div class="search-select" data-field="station">
+                    <input id="loc-station" type="search" autocomplete="off" placeholder="搜索观测站" />
+                    <ul class="search-select-list" hidden></ul>
+                  </div>
+                </label>
+              </div>
+              <div class="hero-metrics">
+                <span>24h PM2.5 <b id="metric-pm25">--</b></span>
+                <span>RMSE <b id="chart-rmse">--</b></span>
+                <span>MAE <b id="chart-mae">--</b></span>
+              </div>
+            </div>
+            <div class="chart-controls">
+              <label>数据类型
+                <select id="chart-metric">
+                  <option value="PM2.5" selected>PM2.5</option>
+                  <option value="PM10">PM10</option>
+                  <option value="SO2">SO2</option>
+                  <option value="NO2">NO2</option>
+                  <option value="CO">CO</option>
+                  <option value="O3">O3</option>
+                  <option value="TEMP">气温</option>
+                  <option value="WSPM">风速</option>
+                </select>
+              </label>
+              <label>显示时长
+                <select id="chart-hist">
+                  <option value="7">近 7 日</option>
+                  <option value="15" selected>近 15 日</option>
+                  <option value="30">近 30 日</option>
+                </select>
+              </label>
+              <label>预测时长
+                <select id="chart-forecast">
+                  <option value="1" selected>未来 1 天</option>
+                  <option value="3">未来 3 天</option>
+                  <option value="5">未来 5 天</option>
+                  <option value="7">未来 1 周</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="chart-stage">
+            <div id="chart-loading" class="chart-loading">正在绘制 LSTM 逐步预测曲线…</div>
+            <div id="main-chart"></div>
+          </div>
+        </section>
+
+        <section class="circles">
+          <article class="circle-btn" data-metric="PM2.5" title="双击打开污染指数（仅 PM2.5）"><div class="circle-icon tone-peach">PM2.5</div><p>细颗粒物<strong id="p-pm25">--</strong></p></article>
+          <article class="circle-btn" data-metric="PM10" title="双击打开污染指数（仅 PM10）"><div class="circle-icon tone-mint">PM10</div><p>可吸入颗粒<strong id="p-pm10">--</strong></p></article>
+          <article class="circle-btn" data-metric="SO2" title="双击打开污染指数（仅 SO2）"><div class="circle-icon tone-pink">SO2</div><p>二氧化硫<strong id="p-so2">--</strong></p></article>
+          <article class="circle-btn" data-metric="NO2" title="双击打开污染指数（仅 NO2）"><div class="circle-icon tone-lilac">NO2</div><p>二氧化氮<strong id="p-no2">--</strong></p></article>
+          <article class="circle-btn" data-metric="CO" title="双击打开污染指数（仅 CO）"><div class="circle-icon tone-blue">CO</div><p>一氧化碳<strong id="p-co">--</strong></p></article>
+          <article class="circle-btn" data-metric="O3" title="双击打开污染指数（仅 O3）"><div class="circle-icon tone-teal">O3</div><p>臭氧<strong id="p-o3">--</strong></p></article>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="card panel">
+            <h3>健康建议</h3>
+            <div class="tip-card">
+              <p id="advice-box">饮食保持清淡补水，衣着按凉意添一件，室内宜开窗换气，出行散步和通勤都较适宜。</p>
+            </div>
+          </article>
+          <article class="card panel">
+            <h3 id="jump-history" class="jump-title" title="双击打开实际观测页">历史污染</h3>
+            <div id="history-list"></div>
+          </article>
+        </section>
+      </main>
+
+      <aside class="right">
+        <h3 class="right-title">常规环境指数</h3>
+        <div class="env-grid" id="env-grid">
+          <article class="env-tile" data-key="气温"><span>气温</span><strong id="e-temp">--</strong></article>
+          <article class="env-tile" data-key="湿度"><span>湿度</span><strong id="e-rh">--</strong></article>
+          <article class="env-tile" data-key="风速"><span>风速</span><strong id="e-wspm">--</strong></article>
+          <article class="env-tile" data-key="AQI"><span>AQI 指数</span><strong id="e-aqi">--</strong></article>
+        </div>
+        <article class="card queue">
+          <h3>实时污染数据</h3>
+          <p class="queue-metric">今日 PM2.5 浓度</p>
+          <div id="realtime-list" class="queue-empty">实时数据源写入数据集后才会在此显示。</div>
+          <div class="queue-forecast">
+            <h4>未来 2 小时预测</h4>
+            <div id="next2h-list"></div>
+            <p id="next2h-advice" class="queue-ai">正在生成两小时建议…</p>
+          </div>
+        </article>
+      </aside>
+{% endblock %}

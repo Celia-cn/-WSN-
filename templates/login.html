@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录 · 西小风</title>
+    <link rel="stylesheet" href="/static/style.css?v=74" />
+  </head>
+  <body data-page="login">
+    <div class="login-wrap">
+      <section class="card login-card">
+        <div class="brand"><img class="brand-logo" src="/static/logo.png" alt="西小风" /> 西小风</div>
+        <div class="login-tabs">
+          <button type="button" class="login-tab active" data-mode="login">登录</button>
+          <button type="button" class="login-tab" data-mode="register">注册</button>
+        </div>
+        <form id="login-form" class="login-form">
+          <label class="reg-only hidden">用户名
+            <input name="display_name" placeholder="请输入用户名" />
+          </label>
+          <label>账号
+            <input name="username" autocomplete="username" placeholder="请输入账号" required />
+          </label>
+          <label>密码
+            <input name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required />
+          </label>
+          <label class="reg-only hidden">确认密码
+            <input name="confirm" type="password" autocomplete="new-password" placeholder="再输入一次密码" />
+          </label>
+          <label class="login-only form-check remember-check">
+            <input name="remember" type="checkbox" />
+            记住密码
+          </label>
+          <button class="primary-btn" id="auth-submit" type="submit">进入系统</button>
+          <p id="login-error" class="form-error"></p>
+          <p class="login-hint" id="auth-hint"></p>
+        </form>
+      </section>
+    </div>
+    <script>
+      const KEY = "xxf_remember";
+      const form = document.getElementById("login-form");
+      const err = document.getElementById("login-error");
+      const submit = document.getElementById("auth-submit");
+      const hint = document.getElementById("auth-hint");
+      let mode = "login";
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (saved && saved.username) {
+          form.elements.username.value = saved.username;
+          form.elements.password.value = saved.password || "";
+          form.elements.remember.checked = true;
+        }
+      } catch (e) {}
+      document.querySelectorAll(".login-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          mode = tab.dataset.mode;
+          document.querySelectorAll(".login-tab").forEach((t) => t.classList.toggle("active", t === tab));
+          document.querySelectorAll(".reg-only").forEach((el) => el.classList.toggle("hidden", mode !== "register"));
+          document.querySelectorAll(".login-only").forEach((el) => el.classList.toggle("hidden", mode !== "login"));
+          const confirm = form.elements.confirm;
+          if (confirm) confirm.required = mode === "register";
+          submit.textContent = mode === "register" ? "注册并进入" : "进入系统";
+          hint.textContent = mode === "register" ? "账号 3–20 位字母数字，密码至少 6 位" : "";
+          err.textContent = "";
+        });
+      });
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        err.textContent = "";
+        const fd = new FormData(form);
+        const remember = Boolean(fd.get("remember"));
+        const body = {
+          username: fd.get("username"),
+          password: fd.get("password"),
+          display_name: fd.get("display_name"),
+          confirm: fd.get("confirm"),
+          remember,
+        };
+        try {
+          const r = await fetch(mode === "register" ? "/api/register" : "/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          const data = await r.json();
+          if (!r.ok) throw new Error(data.detail || (mode === "register" ? "注册失败" : "登录失败"));
+          if (mode === "login" && remember) {
+            localStorage.setItem(KEY, JSON.stringify({ username: body.username, password: body.password }));
+          } else {
+            localStorage.removeItem(KEY);
+          }
+          window.location.href = "/";
+        } catch (ex) {
+          err.textContent = ex.message || "请求失败";
+        }
+      });
+    </script>
+  </body>
+</html>

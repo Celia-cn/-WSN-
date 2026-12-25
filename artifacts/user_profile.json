@@ -1,0 +1,17 @@
+{
+  "users": {
+    "demo": {
+      "username": "demo",
+      "password_hash": "77de41efd3a7bfe15cd625b9fe8c5244e3ee256e200560bc9429d2ffbe1678fe",
+      "display_name": "演示用户",
+      "email": "",
+      "phone": "",
+      "city": "北京市",
+      "station": "奥体中心监测站",
+      "notify_aqi": false,
+      "default_hist_days": "15",
+      "default_forecast_days": "1",
+      "role": "admin"
+    }
+  }
+}

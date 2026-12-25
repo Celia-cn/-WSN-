@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}西小风{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css?v=77" />
+  </head>
+  <body data-page="{{ page }}">
+    <div class="shell {% if page != 'dashboard' %}shell-wide{% endif %}">
+      <aside class="card sidebar">
+        <div class="brand"><img class="brand-logo" src="/static/logo.png" alt="西小风" /> 西小风</div>
+        <a class="nav-item nav-home {% if page == 'dashboard' %}active{% endif %}" href="/">数据总览</a>
+        <a class="nav-item {% if page == 'predict' %}active{% endif %}" href="/predict">预测分析</a>
+        <a class="nav-item {% if page == 'pollutants' %}active{% endif %}" href="/pollutants">污染指数</a>
+        <a class="nav-item {% if page == 'meteo' %}active{% endif %}" href="/meteo">环境气象</a>
+        <a class="nav-item {% if page == 'history' %}active{% endif %}" href="/history">实际观测</a>
+        {% if role == 'admin' %}
+        <a class="nav-item {% if page == 'ai-admin' %}active{% endif %}" href="/ai-admin">AI管理</a>
+        {% endif %}
+        <a class="nav-item {% if page == 'profile' %}active{% endif %}" href="/profile">个人中心</a>
+        <p id="status-text" class="status-note">正在载入本地数据集…</p>
+        <div class="sidebar-foot">
+          <a class="butler-btn" href="/butler">智慧管家</a>
+          <button class="sidebar-logout" id="sidebar-logout" type="button">退出登录</button>
+        </div>
+      </aside>
+      {% block body %}{% endblock %}
+    </div>
+    {% if page in ['dashboard', 'predict', 'pollutants', 'meteo', 'history'] %}
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js" defer></script>
+    {% endif %}
+    <script src="/static/app.js?v=76" defer></script>
+    {% if page == 'ai-admin' %}
+    <script src="/static/admin.js?v=3"></script>
+    {% endif %}
+  </body>
+</html>

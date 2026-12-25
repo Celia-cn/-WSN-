@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}个人中心 · 西小风{% endblock %}
+{% block body %}
+      <main class="main main-wide">
+        <div class="welcome">
+          <div>
+            <h1>个人中心</h1>
+          </div>
+          <div class="welcome-meta"><span id="clock"></span></div>
+        </div>
+        <section class="profile-hero card">
+          <div class="profile-avatar" id="p-avatar">D</div>
+          <div>
+            <h2 id="p-hello">你好</h2>
+            <p class="sub">账号 <span id="p-username">--</span> · 站点 <span id="p-station-label">北碚天生监测站</span></p>
+          </div>
+        </section>
+        <form id="profile-form" class="card panel profile-form">
+          <h3>基本信息</h3>
+          <div class="form-grid">
+            <label>显示名称
+              <input id="p-display-name" name="display_name" maxlength="32" />
+            </label>
+            <label>所在城市
+              <div class="search-select" data-field="city">
+                <input id="p-city" name="city" type="search" autocomplete="off" placeholder="搜索城市" />
+                <ul class="search-select-list" hidden></ul>
+              </div>
+            </label>
+            <label>关注观测站
+              <div class="search-select" data-field="station">
+                <input id="p-station" name="station" type="search" autocomplete="off" placeholder="搜索观测站" />
+                <ul class="search-select-list" hidden></ul>
+              </div>
+            </label>
+            <label>邮箱
+              <input id="p-email" name="email" type="email" />
+            </label>
+            <label>手机
+              <input id="p-phone" name="phone" maxlength="20" />
+            </label>
+            <div class="notify-field">
+              <label class="form-check">
+                <input id="p-notify" name="notify_aqi" type="checkbox" />
+                <span class="notify-label" data-tip="需先允许浏览器通知，否则无法开启。开启后空气变差会弹出提醒。">空气质量变差时提醒我</span>
+              </label>
+              <p id="notify-msg" class="notify-error" hidden></p>
+            </div>
+          </div>
+          <h3>显示偏好</h3>
+          <div class="form-grid">
+            <label>默认历史天数
+              <select id="p-hist-days" name="default_hist_days">
+                <option value="7">近 7 日</option>
+                <option value="15">近 15 日</option>
+                <option value="30">近 30 日</option>
+              </select>
+            </label>
+            <label>默认预测时长
+              <select id="p-forecast-days" name="default_forecast_days">
+                <option value="1">未来 1 天</option>
+                <option value="3">未来 3 天</option>
+                <option value="5">未来 5 天</option>
+                <option value="7">未来 1 周</option>
+              </select>
+            </label>
+          </div>
+          <h3>修改密码</h3>
+          <div class="form-grid">
+            <label>当前密码
+              <input id="p-old-password" name="old_password" type="password" autocomplete="current-password" />
+            </label>
+            <label>新密码
+              <input id="p-new-password" name="new_password" type="password" autocomplete="new-password" />
+            </label>
+          </div>
+          <div class="profile-footer">
+            <p id="profile-msg" class="profile-toast"></p>
+            <div class="profile-actions">
+              <button class="primary-btn" type="submit">保存设置</button>
+              <button class="ghost-btn" id="logout-btn" type="button">退出登录</button>
+            </div>
+          </div>
+        </form>
+      </main>
+{% endblock %}

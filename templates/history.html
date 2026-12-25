@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}实际观测 · 西小风{% endblock %}
+{% block body %}
+      <main class="main main-wide">
+        <div class="welcome">
+          <div>
+            <h1>实际观测</h1>
+          </div>
+          <div class="welcome-meta"><span id="clock"></span></div>
+        </div>
+        <section class="card hero">
+          <div class="hero-meta">
+            <div>
+              <div class="hero-kicker">历史观测</div>
+              <div id="hist-chart-title">近 48 小时真实观测</div>
+              <div class="hero-metrics">
+                <span>最新 <b id="hist-last">--</b></span>
+                <span>均值 <b id="hist-mean">--</b></span>
+                <span>峰值 <b id="hist-peak">--</b></span>
+              </div>
+            </div>
+            <div class="chart-controls">
+              <label>数据类型
+                <select id="hist-metric">
+                  <option value="PM2.5" selected>PM2.5</option>
+                  <option value="PM10">PM10</option>
+                  <option value="SO2">SO2</option>
+                  <option value="NO2">NO2</option>
+                  <option value="CO">CO</option>
+                  <option value="O3">O3</option>
+                  <option value="TEMP">气温</option>
+                  <option value="WSPM">风速</option>
+                </select>
+              </label>
+              <label>显示时长
+                <select id="hist-hours">
+                  <option value="24">近 24 小时</option>
+                  <option value="48" selected>近 48 小时</option>
+                  <option value="72">近 72 小时</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="chart-stage">
+            <div id="hourly-chart" class="chart-tall"></div>
+          </div>
+        </section>
+        <section class="card panel forecast-panel">
+          <div class="forecast-head">
+            <h3>历史日均观测</h3>
+            <div class="forecast-filters">
+              <select id="history-year" aria-label="年"></select>
+              <select id="history-month" aria-label="月"></select>
+            </div>
+          </div>
+          <div id="history-month-grid" class="empty-hint">正在载入日均记录…</div>
+        </section>
+      </main>
+{% endblock %}
